@@ -1,17 +1,18 @@
 # Platform Reference — v0
 
-**Última verificação:** 2026-09-02, documentação oficial do v0.
+**Última verificação:** 2026-12-26, documentação oficial do v0.
 
 O v0 atual é um ambiente de desenvolvimento com agente, editor, preview, Vercel Sandbox, terminal, integração Git e suporte a aplicações full-stack. O modelo antigo de “gerador de UI sem backend” está obsoleto.
 
 Fontes oficiais principais:
 
-- https://v0.dev/docs/full-stack-apps
-- https://api2.v0.dev/docs/sandbox
-- https://api2.v0.dev/docs/terminal-commands
-- https://api2.v0.dev/docs/github
-- https://api2.v0.dev/docs/databases
-- https://api2.v0.dev/docs/agentic-features
+- https://v0.app/docs/llms.txt (índice)
+- https://v0.app/docs/sandbox
+- https://v0.app/docs/terminal-commands
+- https://v0.app/docs/agentic-features
+- https://v0.app/docs/MCP
+- https://v0.app/docs/pre-installed-agents
+- https://v0.app/docs/cms
 
 ## Modos recomendados
 
@@ -25,7 +26,7 @@ O v0 tende a produzir resultados mais confiáveis com Next.js, incluindo server 
 
 ### 3. UI and design system
 
-Use para componentes, páginas, tokens, shadcn e composição visual. Declare estados, dados, responsividade, acessibilidade e o que deve ser preservado. Screenshot é referência, não autorização para copiar marca ou conteúdo.
+Use para componentes, páginas, tokens, shadcn e composição visual. Se houver biblioteca própria, importe o design system para o v0 em vez de descrevê-lo no prompt. Declare estados, dados, responsividade, acessibilidade e o que deve ser preservado. Screenshot é referência, não autorização para copiar marca ou conteúdo.
 
 ### 4. Repair and review
 
@@ -40,6 +41,18 @@ Modos de permissão:
 - **Ask:** adequado para repositórios sensíveis, credenciais, banco real ou comandos remotos;
 - **Auto:** padrão para trabalho normal em sandbox com regras claras;
 - **Full:** somente em projeto descartável, sem credenciais, dados críticos ou produção; requer revisão posterior do histórico.
+
+Em **Settings → Agent Permissions** há regras por comando, com escopo de usuário e de time.
+No modo Auto, crie regra `ask` ou `deny` para o que não pode depender do julgamento do
+agente: push, deploy, migração, exclusão e CLI com credencial.
+
+Dois padrões que surpreendem:
+
+- **Rede aberta:** a Sandbox Network Policy começa em `allow-all`. Em projeto sensível, o
+  dono do time restringe os hosts de saída.
+- **Segredos ao alcance do agente:** variáveis de ambiente do projeto Vercel conectado ficam
+  disponíveis para o app e para qualquer ferramenta de agente no sandbox, inclusive agentes
+  pré-instalados no terminal, como o Claude Code. Conecte um ambiente com chaves de teste.
 
 Full não é atalho para confiança. Defina previamente comandos permitidos, áreas graváveis e ações proibidas.
 
@@ -58,6 +71,10 @@ Nunca peça ao agente para resolver conflito apagando mudanças desconhecidas.
 ## Full-stack e dados
 
 O v0 pode criar rotas de backend e conectar bancos como Supabase, Neon, Upstash e outros serviços do marketplace. Isso não torna backend obrigatório.
+
+Em app novo que pede banco e login, o v0 tende a escolher Neon, Drizzle e Better Auth. Se o projeto já usa outra combinação, declare no prompt o que preservar.
+
+O v0 CMS (beta) salva posts e produtos como Markdown no repositório. Serve para conteúdo público; não guarde dado pessoal ou segredo nele.
 
 Antes de persistência, defina:
 

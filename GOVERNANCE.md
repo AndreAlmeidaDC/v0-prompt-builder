@@ -16,7 +16,8 @@ Neither file may be updated by the skill autonomously.
 ## Scope
 
 This skill generates prompt artifacts for the user to paste into v0 (Vercel).
-It does not send requests, execute code, or install packages on behalf of the user.
+The skill itself bundles no build tooling. Its only network and git access is the update helper,
+which reads the canonical repository and changes the skill folder only after approval.
 
 ## Author
 

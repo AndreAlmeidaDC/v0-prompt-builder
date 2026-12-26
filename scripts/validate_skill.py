@@ -12,7 +12,7 @@ def main():
     if not re.fullmatch(r"\d{4}\.\d{2}\.\d{2}",version): fail("bad version")
     if origin!="https://github.com/AndreAlmeidaDC/v0-prompt-builder": fail("wrong origin")
     text="\n".join((ROOT/p).read_text() for p in REQUIRED if p.endswith(".md"))
-    for token in [version,"Vercel Sandbox","terminal","Git","full-stack","production"]:
+    for token in [version,"Vercel Sandbox","Sandbox Network Policy","terminal","Git","full-stack","production"]:
         if token.lower() not in text.lower(): fail("missing concept: "+token)
     for stale in ["é um gerador de UI, não um app builder completo","Não gera backend nativo","harness-engineering-coding-agent/main/metadata.json"]:
         if stale.lower() in text.lower(): fail("stale claim: "+stale)

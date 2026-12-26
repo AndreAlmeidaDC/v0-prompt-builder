@@ -11,13 +11,11 @@ This skill reflects the current full-stack v0 product model, not the legacy UI-o
 
 ## Origin version check
 
-Canonical source:
-
-```text
-https://github.com/AndreAlmeidaDC/v0-prompt-builder
-```
-
-At meaningful use, follow `references/version-check.md`. Never self-update silently.
+Once per conversation, at the start of meaningful use, run `python3 scripts/skill_update.py check`
+(read-only, cached for 24h). If there is a newer version, summarize the changes, state the impact
+and offer the update. Apply it only after a yes. Without Python or network, use the local copy.
+Never self-update silently. Origin: https://github.com/AndreAlmeidaDC/v0-prompt-builder.
+Details in `references/version-check.md`.
 
 ## Load order
 
@@ -51,6 +49,4 @@ Do not dump all of them when only one is needed.
 
 ## Change history
 
-| Date | Version | Change |
-|---|---|---|
-| 2026-09-02 | 2026.09.02 | Rebuilt for current full-stack v0: Vercel Sandbox, terminal permissions, Git/PR, databases, integrations, proportional architecture and verified execution. |
+Version 2026.12.26. Changes are listed in `CHANGELOG.md`.
